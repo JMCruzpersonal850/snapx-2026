@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapX Annotate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="editor-body">
+  <header class="toolbar" role="toolbar" aria-label="Annotation tools">
+    <div class="toolbar-group">
+      <div class="brand small">SNAPX <span>2026</span></div>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-group tools">
+      <button id="pen" class="tool-btn active" title="Pen" data-tool="pen">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Pen</span>
+      </button>
+      <button id="arrow" class="tool-btn" title="Arrow" data-tool="arrow">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <span>Arrow</span>
+      </button>
+      <button id="text" class="tool-btn" title="Text" data-tool="text">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5h16v2"/><path d="M9 20h6"/><path d="M12 5v15"/></svg>
+        <span>Text</span>
+      </button>
+      <button id="blur" class="tool-btn" title="Blur" data-tool="blur">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" opacity=".35"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Blur</span>
+      </button>
+      <button id="crop" class="tool-btn" title="Crop" data-tool="crop">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+        <span>Crop</span>
+      </button>
+      <button id="undo" class="tool-btn" title="Undo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        <span>Undo</span>
+      </button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <div class="toolbar-group">
+      <label class="size-control" title="Stroke size">
+        <span>Size</span>
+        <input id="size" type="range" min="2" max="32" value="5" />
+      </label>
+      <div class="color-palette" role="group" aria-label="Colors">
+        <button class="dot red" data-color="#ff3b30" title="Red"></button>
+        <button class="dot green" data-color="#34c759" title="Green"></button>
+        <button class="dot yellow active" data-color="#ffd60a" title="Yellow"></button>
+        <button class="dot blue" data-color="#1b65ff" title="Blue"></button>
+        <button class="dot white" data-color="#ffffff" title="White"></button>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="toolbar-group">
+      <button id="copy" class="primary-btn">Copy</button>
+      <button id="save" class="ghost-btn">Save As…</button>
+    </div>
+  </header>
+  <main class="canvas-wrap">
+    <div class="canvas-stage">
+      <canvas id="canvas"></canvas>
+      <div id="text-layer"></div>
+      <div id="arrow-layer"></div>
+      <div id="crop-overlay" hidden>
+        <div id="crop-box"></div>
+      </div>
+      <input id="text-input" type="text" hidden placeholder="Type text, press Enter" />
+    </div>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="editor.js"></script>
+</body>
+</html>

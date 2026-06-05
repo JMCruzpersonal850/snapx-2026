@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapX 2026 Settings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="settings-body">
+  <section class="settings-card">
+    <header class="settings-header">
+      <div class="app-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="4" stroke="#1b65ff" stroke-width="2"/>
+          <path d="M8 12h8M12 8v8" stroke="#1b65ff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand">SNAPX <span>2026</span></div>
+        <p class="sub">Screenshot · Annotate · Copy · Save</p>
+      </div>
+    </header>
+
+    <button id="capture" class="big-primary">Capture now</button>
+    <p class="shortcut-hint" id="shortcutHint">Global shortcut: Shift + X</p>
+
+    <div class="field">
+      <label for="shortcut">Global shortcut</label>
+      <select id="shortcut">
+        <option value="Shift+X">Shift + X</option>
+        <option value="Control+Shift+X">Ctrl + Shift + X</option>
+        <option value="Control+Shift+S">Ctrl + Shift + S</option>
+        <option value="Alt+Shift+S">Alt + Shift + S</option>
+        <option value="PrintScreen">Print Screen</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="defaultMode">Default capture mode</label>
+      <select id="defaultMode">
+        <option value="rectangle">Rectangle</option>
+        <option value="fullscreen">Fullscreen</option>
+      </select>
+    </div>
+
+    <label class="check">
+      <input id="copyToClipboard" type="checkbox" checked />
+      <span>Automatically copy screenshot to clipboard</span>
+    </label>
+
+    <label class="check">
+      <input id="openEditorAfterCapture" type="checkbox" checked />
+      <span>Open annotation editor after capture</span>
+    </label>
+
+    <label class="check">
+      <input id="launchAtStartup" type="checkbox" />
+      <span id="startupLabel">Start SnapX when Windows starts</span>
+    </label>
+
+    <label class="check">
+      <input id="showInTaskbar" type="checkbox" checked />
+      <span id="dockLabel">Show SnapX icon in the taskbar</span>
+    </label>
+
+    <div class="note" id="platformNote">
+      SnapX runs in the system tray. Enable taskbar or startup above to keep it available after reboot.
+    </div>
+
+    <div class="note mac-note" id="macPermissionNote" hidden>
+      First capture on Mac: allow Screen Recording in System Settings → Privacy &amp; Security → Screen Recording.
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </section>
+  <script src="settings.js"></script>
+</body>
+</html>

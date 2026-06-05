@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapX Capture</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    html, body { background: transparent !important; }
+  </style>
+</head>
+<body class="capture-body">
+  <div id="shade" hidden>
+    <div class="shade-panel" id="shade-top"></div>
+    <div class="shade-panel" id="shade-left"></div>
+    <div class="shade-panel" id="shade-right"></div>
+    <div class="shade-panel" id="shade-bottom"></div>
+  </div>
+  <div id="selection">
+    <div class="selection-border"></div>
+    <div id="size-label"></div>
+  </div>
+  <div class="capture-hud">
+    <div class="hud-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+        <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hud-text">
+      <div class="hud-title">SnapX 2026</div>
+      <div class="hint">Left-click drag to annotate · Right-click drag to quick-copy · Esc to cancel</div>
+    </div>
+  </div>
+  <div class="mode-bar" role="toolbar" aria-label="Capture mode">
+    <button class="mode active" data-mode="rectangle" title="Rectangle (R)">
+      <span class="mode-icon">▭</span>
+      <span>Rectangle</span>
+    </button>
+    <button class="mode" data-mode="fullscreen" title="Fullscreen (F)">
+      <span class="mode-icon">⛶</span>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>
